@@ -56,8 +56,105 @@ A DHT11 or DHT22 sensor can be interfaced with a Raspberry Pi to obtain real-tim
 9. Otherwise, display a normal environmental condition message.
 10. Display the readings on the application screen.
 11. Stop.
+# PROGRAM
+
+package com.example.temperaturemonitoring;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.*;
+
+public class MainActivity extends Activity {
+
+    EditText etTemperature, etHumidity;
+
+    Button btnCheck;
+
+    TextView tvTemperature, tvHumidity, tvStatus;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etTemperature = findViewById(R.id.etTemperature);
+        etHumidity = findViewById(R.id.etHumidity);
+
+        btnCheck = findViewById(R.id.btnCheck);
+
+        tvTemperature = findViewById(R.id.tvTemperature);
+        tvHumidity = findViewById(R.id.tvHumidity);
+        tvStatus = findViewById(R.id.tvStatus);
+
+        btnCheck.setOnClickListener(v -> checkReadings());
+    }
+
+    void checkReadings() {
+
+        String tempInput =
+                etTemperature.getText().toString().trim();
+
+        String humidityInput =
+                etHumidity.getText().toString().trim();
+
+        if (tempInput.isEmpty() ||
+                humidityInput.isEmpty()) {
+
+            Toast.makeText(this,
+                    "Please enter both readings",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+
+            double temperature =
+                    Double.parseDouble(tempInput);
+
+            double humidity =
+                    Double.parseDouble(humidityInput);
+
+            if (temperature < -50 ||
+                    temperature > 100 ||
+                    humidity < 0 ||
+                    humidity > 100) {
+
+                Toast.makeText(this,
+                        "Enter valid sensor readings",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            tvTemperature.setText(
+                    "Temperature: " + temperature + " °C");
+
+            tvHumidity.setText(
+                    "Humidity: " + humidity + " %");
+
+            if (temperature > 35 || humidity > 70) {
+
+                tvStatus.setText(
+                        "WARNING: High Temperature or Humidity!");
+
+            } else {
+
+                tvStatus.setText(
+                        "System Status: NORMAL");
+
+            }
+
+        } catch (NumberFormatException e) {
+
+            Toast.makeText(this,
+                    "Invalid input",
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+}
 
 ## 6. EXPECTED OUTPUT
+<img width="813" height="839" alt="image" src="https://github.com/user-attachments/assets/b28ac0c3-6bc6-4e77-9b37-39d4a8b1e89d" />
+
 
 ## 7. APPLICATION FEATURES
 - User-friendly Android interface.
